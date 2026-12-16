@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cash App · Finance VP view</title>
+<script>if("IntersectionObserver"in window&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("motion")</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, warm, exact. A weekly letter from the system to its sponsor.
+   IDEA: one result, the decisions it needs, the launch state, the cash outcome.
+   PICTURE: the North Star line rising above the Legacy tool line, on the Hours sunrise.
+   COLOUR and TYPE: Hours tokens, phase ramp from the rollout plan, Figtree.
+   LAYOUT: hero chart, decisions, launch status, 100 payments with safety, cash and time. */
+/* ================= Cash App kit: Hours tokens, motion tokens, shared components ================= */
+:root{color-scheme:light;
+  /* Hours palette */
+  --coral:#F27059;--coral-light:#FF8A75;--coral-deep:#D95A3F;--peach:#FFB088;--peach-soft:#FFDCC8;--amber:#F29E4C;--amber-ink:#B8722A;
+  --teal:#3DB8B0;--teal-ink:#2A8A83;--lavender:#9B8FD4;--lavender-ink:#6E61A8;--pink:#C85C8E;
+  --navy:#1E2A3A;--navy-soft:#2A3548;--surface:#F5F3F0;--white:#fff;
+  --ink-900:#1E2A3A;--ink-700:rgba(30,42,58,.72);--ink-500:rgba(30,42,58,.5);--ink-400:rgba(30,42,58,.35);
+  --ink-300:rgba(30,42,58,.2);--ink-200:rgba(30,42,58,.1);--ink-100:rgba(30,42,58,.06);
+  /* phase ramp (ordinal, validated: one hue family, light to dark) */
+  --ph0:rgba(30,42,58,.08);--ph1:#F59A72;--ph2:#E0604A;--ph3:#9E3F64;
+  --font:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --r-sm:8px;--r-md:14px;--r-lg:18px;--r-xl:20px;--r-2xl:28px;
+  --sh-xs:0 1px 3px rgba(30,42,58,.06);--sh-sm:0 2px 10px rgba(30,42,58,.06);--sh-lift:0 8px 24px rgba(30,42,58,.10);
+  --sh-md:0 4px 40px rgba(30,42,58,.13),0 1px 4px rgba(30,42,58,.07);--glow:0 8px 30px rgba(242,112,89,.22);
+  --grad-sun:linear-gradient(118deg,#DE5F45 0%,var(--coral) 28%,#D9607A 55%,var(--pink) 74%,var(--lavender) 100%);
+  --grad-mark:linear-gradient(135deg,var(--coral) 0%,var(--pink) 55%,var(--lavender) 100%);
+  --grain:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  /* motion tokens */
+  --ease-out:cubic-bezier(.22,.61,.36,1);--ease-in:cubic-bezier(.4,0,1,1);--ease-move:cubic-bezier(.65,0,.35,1);
+  --t-micro:160ms;--t-ui:220ms;--t-in:320ms;--t-out:200ms;--t-section:560ms;--t-hero:1300ms;
+  --rise:12px;--stagger:45ms;
+}
+*,*::before,*::after{box-sizing:border-box}
+*{min-width:0}
+html{scrollbar-color:var(--ink-300) transparent;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;display:flex;flex-direction:column;min-height:100dvh;background:var(--surface);color:var(--ink-900);font:15px/1.5 var(--font);-webkit-font-smoothing:antialiased;caret-color:var(--coral);overflow-x:clip}
+::selection{background:var(--peach-soft);color:var(--navy)}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:var(--ink-300);border-radius:9px;border:3px solid var(--surface)}
+:focus{outline:none}
+:focus-visible{box-shadow:0 0 0 3px rgba(242,112,89,.4),var(--glow);border-radius:8px}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3,h4,p{margin:0}
+h2{font-size:26px;font-weight:300;letter-spacing:-.01em;line-height:1.2;color:var(--navy);text-wrap:balance}
+a{color:var(--coral-deep);text-underline-offset:3px;text-decoration-thickness:1px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tnum{font-variant-numeric:tabular-nums}
+.wrap{max-width:1280px;margin:0 auto;padding:0 40px}
+@media(max-width:820px){.wrap{padding:0 16px}}
+
+/* ---------- top bar ---------- */
+.top{position:sticky;top:0;z-index:30;background:rgba(245,243,240,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color var(--t-ui) var(--ease-out)}
+.top.scrolled{border-bottom-color:var(--ink-100)}
+.top .wrap{display:flex;align-items:center;gap:20px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:500;font-size:17px;color:var(--navy);white-space:nowrap;text-decoration:none}
+.mark{width:26px;height:13px;border-radius:26px 26px 0 0;background:var(--grad-mark);flex:none;display:inline-block}
+.tabs{display:flex;gap:2px;padding:4px;background:var(--white);border-radius:999px;box-shadow:var(--sh-xs)}
+.tabs>*{border:0;background:transparent;padding:8px 16px;border-radius:999px;font-size:13.5px;font-weight:500;color:var(--ink-500);text-decoration:none;white-space:nowrap;cursor:pointer;display:flex;align-items:center;gap:7px;
+  transition:background var(--t-micro) var(--ease-out),color var(--t-micro) var(--ease-out)}
+.tabs>*:hover{color:var(--navy)}
+.tabs>[aria-current="page"],.tabs>[aria-pressed="true"]{background:var(--navy);color:#fff}
+.tabs>:disabled{cursor:not-allowed;color:var(--ink-400)}
+.tabs .soon{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-400)}
+.top .right{margin-left:auto;display:flex;align-items:center;gap:14px}
+.xlink{font-size:13.5px;font-weight:500;color:var(--ink-700);text-decoration:none;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.xlink:hover{color:var(--coral-deep)}.xlink svg{width:14px;height:14px}
+.syn{font-size:12px;font-weight:600;color:var(--amber-ink);background:rgba(242,158,76,.16);padding:5px 11px;border-radius:999px;white-space:nowrap}
+.switch{display:flex;align-items:center;gap:9px;border:0;background:transparent;cursor:pointer;font-size:13.5px;font-weight:500;color:var(--ink-700);padding:6px 2px;white-space:nowrap}
+.switch .track{width:34px;height:20px;border-radius:999px;background:var(--ink-200);position:relative;transition:background var(--t-ui) var(--ease-out)}
+.switch .track::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:var(--sh-xs);transition:transform var(--t-ui) var(--ease-out)}
+.switch[aria-checked="true"] .track{background:var(--coral)}
+.switch[aria-checked="true"] .track::after{transform:translateX(14px)}
+@media(max-width:1180px){.xlink span{display:none}}
+@media(max-width:860px){.top .wrap{height:auto;flex-wrap:wrap;padding-top:10px;padding-bottom:10px;gap:10px 12px}
+  .tabs{order:3;width:100%;overflow-x:auto}.tabs>*{flex:1;justify-content:center;padding:8px 10px}
+  .top .right{gap:10px}.btn.ask .lbl{display:none}.btn.ask{padding:9px 11px}.xlink{display:none}.switch{display:none}.syn .xs{display:none}.tabs .soon{display:none}}
+
+/* ---------- buttons, chips, badges ---------- */
+.btn{font-weight:600;font-size:14px;padding:10px 18px;border-radius:999px;border:1px solid transparent;cursor:pointer;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;line-height:1;text-decoration:none;
+  transition:background var(--t-micro) var(--ease-out),border-color var(--t-micro) var(--ease-out),transform var(--t-micro) var(--ease-out),box-shadow var(--t-micro) var(--ease-out)}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--coral);color:#fff}.btn.primary:hover{background:var(--coral-deep)}
+.btn.secondary{background:var(--white);color:var(--navy);border-color:var(--ink-200)}.btn.secondary:hover{background:var(--ink-100);border-color:var(--ink-400)}
+.btn.ghost{background:transparent;color:var(--ink-700)}.btn.ghost:hover{background:var(--ink-100)}
+.btn.sm{font-size:13px;padding:8px 14px}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.btn svg{width:16px;height:16px;flex:none}
+.chip{border:1px solid var(--ink-200);background:var(--white);padding:7px 14px;border-radius:999px;font-size:13px;font-weight:500;color:var(--ink-700);cursor:pointer;
+  transition:background var(--t-micro) var(--ease-out),color var(--t-micro) var(--ease-out),border-color var(--t-micro) var(--ease-out)}
+.chip:hover{border-color:var(--ink-400)}
+.chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.chip .c{opacity:.6;margin-left:4px}
+.badge{font-size:11.5px;font-weight:600;letter-spacing:.01em;padding:4px 11px;border-radius:999px;display:inline-flex;align-items:center;gap:6px;line-height:1.4;width:max-content;white-space:nowrap}
+.badge.coral{color:var(--coral-deep);background:rgba(242,112,89,.12)}
+.badge.amber{color:var(--amber-ink);background:rgba(242,158,76,.16)}
+.badge.lav{color:var(--lavender-ink);background:rgba(155,143,212,.16)}
+.badge.teal{color:var(--teal-ink);background:rgba(61,184,176,.14)}
+.badge.neutral{color:var(--ink-700);background:var(--ink-100)}
+.badge .when{font-weight:500;opacity:.85}
+.plan{font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap;display:inline-block}
+.plan.ok{background:var(--ink-100);color:var(--ink-700)}
+.plan.ahead{background:rgba(61,184,176,.14);color:var(--teal-ink)}
+.plan.late{background:rgba(242,112,89,.12);color:var(--coral-deep)}
+.partial{font-size:11px;font-weight:600;color:var(--lavender-ink);background:rgba(155,143,212,.16);padding:1px 7px;border-radius:999px;white-space:nowrap}
+.sw{width:14px;height:14px;border-radius:4px;display:inline-block;flex:none}
+
+/* ---------- checkboxes (gate checks) ---------- */
+.cb{width:14px;height:14px;border-radius:4px;display:inline-grid;place-items:center;flex:none}
+.cb svg{width:10px;height:10px}
+.cb.pass{background:var(--teal);color:#fff}
+.cb.wait{box-shadow:inset 0 0 0 1.5px var(--amber)}
+.cb.fail{background:var(--coral-deep);color:#fff}
+
+/* ---------- sections, panels ---------- */
+main{padding:28px 0 0;flex:1;width:100%}
+.panel{background:var(--white);border-radius:var(--r-xl);box-shadow:var(--sh-sm);border:1px solid var(--ink-100)}
+.sec{margin-top:64px}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:14px 24px;margin-bottom:20px;flex-wrap:wrap}
+.sec-head p{color:var(--ink-500);margin-top:6px;max-width:62ch}
+.source{display:none;margin-top:14px;font-size:12px;line-height:1.5;color:var(--ink-500)}
+.source b{font-weight:600;color:var(--ink-700)}
+body.show-sources .source{display:block;animation:fade var(--t-ui) var(--ease-out) both}
+
+/* ---------- tooltip ---------- */
+.tip{position:fixed;z-index:60;pointer-events:none;background:var(--navy);color:#fff;border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.45;max-width:280px;
+  box-shadow:0 12px 36px rgba(30,42,58,.25);opacity:0;transform:translateY(4px);transition:opacity var(--t-micro) var(--ease-out),transform var(--t-micro) var(--ease-out)}
+.tip.on{opacity:1;transform:none}
+.tip .tt{font-size:11.5px;color:rgba(255,255,255,.7);margin-bottom:4px}
+.tip .tr{display:flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums}
+.tip .tr b{font-size:14px;font-weight:600;min-width:28px}
+.tip .k{width:12px;height:0;border-top:2px solid currentColor;display:inline-block}
+
+/* ---------- sheet + chat panels ---------- */
+.scrim{position:fixed;inset:0;background:rgba(30,42,58,.28);opacity:0;pointer-events:none;z-index:40;transition:opacity var(--t-out) var(--ease-in)}
+.scrim.open{opacity:1;pointer-events:auto;transition:opacity var(--t-in) var(--ease-out)}
+.sheet,.chat{position:fixed;top:12px;right:12px;bottom:12px;width:min(470px,calc(100vw - 24px));background:var(--white);border-radius:var(--r-2xl);box-shadow:var(--sh-md);z-index:50;
+  display:flex;flex-direction:column;overflow:hidden;transform:translateX(calc(100% + 24px));visibility:hidden;
+  transition:transform var(--t-out) var(--ease-in),visibility 0s linear var(--t-out)}
+.sheet.open,.chat.open{transform:none;visibility:visible;transition:transform var(--t-in) var(--ease-out),visibility 0s}
+.chat{z-index:45}
+.s-head{padding:26px 28px 18px;border-bottom:1px solid var(--ink-100);position:relative}
+.close{position:absolute;top:18px;right:18px;width:36px;height:36px;border-radius:50%;border:0;background:var(--surface);cursor:pointer;display:grid;place-items:center;
+  transition:background var(--t-micro) var(--ease-out),transform var(--t-micro) var(--ease-out)}
+.close:hover{background:var(--ink-200)}.close:active{transform:scale(.94)}.close svg{width:18px;height:18px}
+.s-head h3{font-size:23px;font-weight:300;color:var(--navy);margin-top:12px;padding-right:44px;line-height:1.2}
+.s-head p{margin-top:6px;color:var(--ink-700);font-size:14px}
+.s-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:14px;font-size:13px;color:var(--ink-700)}
+.s-meta b{font-weight:600;color:var(--navy)}
+.journey{display:flex;align-items:center;gap:6px;margin-top:14px;font-size:12.5px;font-weight:500;color:var(--ink-500)}
+.journey span{padding:5px 10px;border-radius:999px;background:var(--surface)}
+.journey span.on{background:var(--navy);color:#fff}
+.journey svg{width:14px;height:14px;color:var(--ink-400)}
+.s-body{padding:6px 28px 22px;overflow-y:auto;flex:1}
+.gt{font-size:13px;font-weight:600;color:var(--ink-700);margin:20px 0 2px}
+.gates{list-style:none;padding:0;margin:0}
+.gates li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:12px;align-items:start;padding:11px 0;border-top:1px solid var(--ink-100)}
+.gates li:first-child{border-top:0}
+.gates .cb{width:18px;height:18px;border-radius:5px;margin-top:2px}.gates .cb svg{width:12px;height:12px}
+.gates .t{font-size:14px;font-weight:500;color:var(--navy)}
+.gates .r{font-size:12.5px;color:var(--ink-500);margin-top:1px}
+.gates .v{font-size:14px;font-weight:600;color:var(--navy);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.note{margin-top:18px;padding:18px 20px;border-radius:var(--r-lg);background:rgba(242,158,76,.12);color:var(--ink-700);font-size:14px}
+.note.calm{background:var(--surface)}
+.note strong{display:block;font-size:15px;font-weight:600;color:var(--navy);margin-bottom:4px}
+.s-foot{padding:16px 28px 20px;border-top:1px solid var(--ink-100);display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:12.5px;color:var(--ink-500)}
+.s-foot .grow{flex:1}
+.ok-msg{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500;color:var(--teal-ink);flex-basis:100%}
+.ok-msg svg{width:20px;height:20px}
+
+/* chat */
+.msgs{flex:1;overflow-y:auto;padding:18px 24px;display:flex;flex-direction:column;gap:14px}
+.m{max-width:92%;font-size:14.5px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;animation:rise var(--t-ui) var(--ease-out) both}
+.m.u{align-self:flex-end;background:var(--navy);color:#fff;padding:10px 14px;border-radius:16px 16px 4px 16px}
+.m.a{align-self:flex-start;color:var(--ink-900)}
+.m.err{color:var(--coral-deep)}
+.m .retry{margin-top:8px;white-space:normal}
+.m .tile{margin-top:10px;border:1px solid var(--ink-200);box-shadow:none;white-space:normal}
+.m .pin{margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;white-space:normal}
+.m .pin select{border:1px solid var(--ink-200);border-radius:999px;padding:7px 12px;font-size:13px;background:var(--white)}
+.m .pinned{font-size:13px;font-weight:600;color:var(--teal-ink)}
+.skel{display:grid;gap:8px;width:min(300px,80%)}
+.skel i{height:10px;border-radius:6px;background:linear-gradient(90deg,var(--ink-100) 0%,var(--ink-200) 50%,var(--ink-100) 100%);background-size:200% 100%;animation:shimmer 1.2s linear infinite}
+.skel i:nth-child(2){width:86%}.skel i:nth-child(3){width:60%}
+@keyframes shimmer{from{background-position:100% 0}to{background-position:-100% 0}}
+.intro{padding:4px 0 2px;color:var(--ink-700);font-size:14px}
+.chat .hint{font-size:12.5px;color:var(--ink-500);margin-top:6px}
+.sugs{display:flex;flex-wrap:wrap;gap:8px;padding:0 24px 12px}
+.sugs button{border:1px solid var(--ink-200);background:var(--white);border-radius:999px;padding:7px 12px;font-size:13px;color:var(--ink-700);cursor:pointer;text-align:left;transition:border-color var(--t-micro) var(--ease-out)}
+.sugs button:hover{border-color:var(--coral)}
+.composer{display:flex;gap:8px;padding:14px 18px 18px;border-top:1px solid var(--ink-100);align-items:end}
+.composer textarea{flex:1;resize:none;border:1px solid var(--ink-200);border-radius:18px;padding:10px 14px;font-size:16px;max-height:140px;background:var(--surface);line-height:1.4}
+.composer textarea:focus{border-color:var(--coral);box-shadow:var(--glow)}
+.send{width:42px;height:42px;border-radius:50%;border:0;background:var(--coral);color:#fff;display:grid;place-items:center;cursor:pointer;flex:none;transition:background var(--t-micro) var(--ease-out),transform var(--t-micro) var(--ease-out)}
+.send:hover{background:var(--coral-deep)}.send:active{transform:scale(.94)}.send:disabled{opacity:.4;cursor:not-allowed}
+.send svg{width:18px;height:18px}
+@media(max-width:620px){.sheet,.chat{top:auto;left:8px;right:8px;bottom:8px;width:auto;height:88dvh;transform:translateY(calc(100% + 16px))}}
+
+/* ---------- tiles (chat answers, dashboards) ---------- */
+.tile{padding:22px 24px;display:flex;flex-direction:column;gap:12px}
+.tile-h{display:flex;justify-content:space-between;align-items:start;gap:12px}
+.tile-h h4{font-size:15px;font-weight:600;color:var(--navy);line-height:1.3}
+.tile-h .by{font-size:11.5px;color:var(--ink-500);font-weight:500;margin-top:2px;display:block}
+.x{width:32px;height:32px;border-radius:50%;border:0;background:transparent;cursor:pointer;display:grid;place-items:center;color:var(--ink-500);flex:none;transition:background var(--t-micro) var(--ease-out)}
+.x:hover{background:var(--ink-100);color:var(--navy)}.x svg{width:15px;height:15px}
+.t-stat .v{font-size:44px;font-weight:300;letter-spacing:-.02em;line-height:1;color:var(--navy)}
+.t-stat .v small{font-size:18px;color:var(--ink-500);margin-left:4px}
+.t-note{font-size:13px;color:var(--ink-500)}
+.legend-s{display:flex;gap:16px;font-size:12px;color:var(--ink-700)}
+.legend-s span{display:flex;align-items:center;gap:6px}
+.bars{display:grid;gap:8px}
+.bar-r{display:grid;grid-template-columns:150px minmax(0,1fr) 74px;gap:10px;align-items:center;font-size:12.5px;color:var(--ink-700);padding:2px 0;border-radius:6px}
+.bar-r:hover .bar-t i{filter:brightness(1.05)}
+.bar-t{position:relative;height:12px}
+.bar-t::before{content:"";position:absolute;inset:4px 0;background:var(--ink-100);border-radius:2px}
+.bar-t i{position:absolute;left:0;top:0;bottom:0;border-radius:0 4px 4px 0;background:var(--coral)}
+.bar-t u{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;background:var(--navy);border-radius:1px}
+.bar-r .val{text-align:right;font-weight:600;color:var(--navy);white-space:nowrap;font-variant-numeric:tabular-nums}
+.bar-r .val small{font-weight:400;color:var(--ink-500)}
+.ttab{width:100%;border-collapse:collapse;font-size:13px}
+.ttab th{text-align:left;font-size:12px;font-weight:600;color:var(--ink-500);padding:6px 8px 6px 0;border-bottom:1px solid var(--ink-200)}
+.ttab td{padding:8px 8px 8px 0;border-bottom:1px solid var(--ink-100);color:var(--ink-700);vertical-align:top;font-variant-numeric:tabular-nums}
+.ttab td:not(:first-child){white-space:nowrap}
+.ttab td:last-child,.ttab th:last-child{text-align:right;padding-right:0;white-space:nowrap}
+
+/* ---------- footer ---------- */
+.foot{position:relative;margin-top:96px;background:var(--navy);overflow:hidden}
+.foot::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--peach) 0%,var(--coral) 35%,var(--pink) 68%,var(--lavender) 100%)}
+.foot::after{content:"";position:absolute;inset:0;background-image:var(--grain);background-size:128px;pointer-events:none;opacity:.8}
+.foot .wrap{position:relative;z-index:1;height:84px;display:flex;align-items:center}
+.foot .brand{color:#fff}
+.foot .mark{width:28px;height:14px;border-radius:28px 28px 0 0}
+
+/* ---------- motion primitives ---------- */
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(var(--rise))}to{opacity:1;transform:none}}
+.motion .reveal{opacity:0;transform:translateY(var(--rise))}
+.motion .reveal.in{opacity:1;transform:none;transition:opacity var(--t-section) var(--ease-out),transform var(--t-section) var(--ease-out)}
+.motion .stag>*{opacity:0;transform:translateY(8px)}
+.motion .stag.in>*{opacity:1;transform:none;transition:opacity 420ms var(--ease-out),transform 420ms var(--ease-out);transition-delay:calc(var(--i,0) * var(--stagger))}
+@media(hover:hover) and (pointer:fine){.lift{transition:transform var(--t-ui) var(--ease-out),box-shadow var(--t-ui) var(--ease-out),border-color var(--t-ui) var(--ease-out)}
+  .lift:hover{transform:translateY(-2px);box-shadow:var(--sh-lift)}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important;transition-delay:0ms!important;scroll-behavior:auto!important}
+  .reveal,.stag>*{transform:none!important}
+}
+
+/* ---------- print ---------- */
+@media print{
+  body{background:#fff}.top,.chat,.sheet,.scrim,.tip,.foot{display:none!important}
+  .panel{box-shadow:none;border:1px solid #ddd;break-inside:avoid}
+  .reveal,.stag>*{opacity:1!important;transform:none!important}
+}
+
+/* ---------- hero ---------- */
+.hero{position:relative;border-radius:var(--r-2xl);overflow:hidden;background:var(--grad-sun);color:#fff;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;padding:52px 52px 40px}
+.hero::after{content:"";position:absolute;inset:0;background-image:var(--grain);background-size:128px;pointer-events:none}
+.glow{position:absolute;border-radius:50%;filter:blur(60px);pointer-events:none}
+.glow.a{width:460px;height:380px;right:-60px;top:-220px;background:rgba(255,190,150,.6)}
+.glow.b{width:360px;height:360px;left:28%;bottom:-240px;background:rgba(155,143,212,.5)}
+.hero>:not(.glow){position:relative;z-index:1}
+.greet{font-size:15px;color:rgba(255,255,255,.9);margin-bottom:16px}
+.hero h1{font-size:40px;font-weight:300;letter-spacing:-.02em;line-height:1.14;text-wrap:balance}
+.hero h1 b{font-weight:500}
+.hero .sub{margin-top:16px;font-size:17px;color:rgba(255,255,255,.92);max-width:44ch;line-height:1.5}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:30px;font-size:13px;color:rgba(255,255,255,.92)}
+.legend span{display:flex;align-items:center;gap:8px}
+.key{width:22px;height:0;border-top:2px solid #fff;border-radius:2px}
+.key.hr{border-top:2px solid rgba(255,255,255,.55)}
+.key.goal{border-top:2px dashed rgba(255,255,255,.6)}
+.hero .source{color:rgba(255,255,255,.9)}.hero .source b{color:#fff}
+.glass{position:relative;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.35);border-radius:var(--r-lg);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);padding:20px 20px 14px;align-self:start}
+.glass svg{display:block;width:100%;height:auto;overflow:visible;touch-action:pan-y;cursor:crosshair}
+.axis text{font-size:11px;fill:rgba(255,255,255,.75);font-family:var(--font);font-variant-numeric:tabular-nums}
+.axis line{stroke:rgba(255,255,255,.18);stroke-width:1}
+#caLine{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#hrLine{fill:none;stroke:rgba(255,255,255,.55);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.goal-line{stroke:rgba(255,255,255,.6);stroke-width:1.5;stroke-dasharray:4 5}
+.goal-lbl,.end-lbl{font-size:11.5px;fill:#fff;font-weight:600;font-family:var(--font)}
+.end-lbl.hr{fill:rgba(255,255,255,.8);font-weight:500}
+#cursor{stroke:rgba(255,255,255,.5);stroke-width:1}
+.mk{transition:transform var(--t-ui) var(--ease-out)}
+.draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw var(--t-hero) var(--ease-out) 150ms forwards}
+.after{opacity:0;animation:fade 500ms var(--ease-out) 1250ms forwards}
+.h-in>*{animation:rise var(--t-section) var(--ease-out) both}
+.h-in>*:nth-child(2){animation-delay:120ms}.h-in>*:nth-child(3){animation-delay:200ms}.h-in>*:nth-child(4){animation-delay:280ms}
+@keyframes draw{to{stroke-dashoffset:0}}
+.ctip{position:absolute;top:12px;pointer-events:none;background:var(--navy);color:#fff;border-radius:10px;padding:8px 10px;font-size:12px;line-height:1.45;box-shadow:0 10px 30px rgba(30,42,58,.25);opacity:0;transform:translateY(4px);transition:opacity var(--t-micro) var(--ease-out),transform var(--t-micro) var(--ease-out);white-space:nowrap}
+.ctip.on{opacity:1;transform:none}
+.ctip .tt{color:rgba(255,255,255,.7);font-size:11.5px}
+.ctip .tr{display:flex;gap:8px;align-items:center;font-variant-numeric:tabular-nums}.ctip b{font-size:14px;min-width:22px}
+.ctip .k{width:12px;border-top:2px solid #fff}.ctip .k.hr{opacity:.55}
+.scrub{display:flex;align-items:center;gap:12px;margin-top:8px}
+.scrub output{font-size:13px;font-weight:500;color:#fff;white-space:nowrap}
+.step{width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;cursor:pointer;display:grid;place-items:center;flex:none;
+  transition:background var(--t-micro) var(--ease-out),transform var(--t-micro) var(--ease-out)}
+.step:hover{background:rgba(255,255,255,.24)}.step:active{transform:scale(.94)}.step:disabled{opacity:.35;cursor:default}.step svg{width:16px;height:16px}
+input[type=range]{-webkit-appearance:none;appearance:none;flex:1;height:32px;background:transparent;cursor:pointer;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:rgba(255,255,255,.3)}
+input[type=range]::-moz-range-track{height:4px;border-radius:4px;background:rgba(255,255,255,.3)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#fff;margin-top:-7px;box-shadow:0 2px 10px rgba(30,42,58,.25)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border:0;border-radius:50%;background:#fff}
+input[type=range]:focus-visible{box-shadow:none}input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px rgba(255,255,255,.45)}
+.tview{margin-top:10px;font-size:13px;color:#fff}
+.tview summary{cursor:pointer;font-weight:500;color:rgba(255,255,255,.92);list-style:none;display:inline-flex;align-items:center;gap:6px;padding:4px 0}
+.tview summary::-webkit-details-marker{display:none}
+.tview summary svg{width:14px;height:14px;transition:transform var(--t-ui) var(--ease-out)}
+.tview[open] summary svg{transform:rotate(90deg)}
+.tview table{width:100%;border-collapse:collapse;margin-top:8px;font-variant-numeric:tabular-nums}
+.tview th,.tview td{padding:5px 8px 5px 0;border-bottom:1px solid rgba(255,255,255,.18);text-align:right}
+.tview th:first-child,.tview td:first-child{text-align:left}.tview th{font-weight:600;color:rgba(255,255,255,.8);font-size:12px}
+@media(max-width:980px){.hero{grid-template-columns:minmax(0,1fr);padding:34px 22px 26px;gap:26px}.hero h1{font-size:31px}}
+@media(max-width:620px){.axis text,.goal-lbl,.end-lbl{font-size:17px}.scrub{flex-wrap:wrap}.scrub output{order:-1;flex-basis:100%}}
+
+/* ---------- what needs you ---------- */
+.needs{list-style:none;margin:0;padding:0}
+.need{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:28px;align-items:center;padding:24px 30px;border-top:1px solid var(--ink-100);transition:background var(--t-ui) var(--ease-out)}
+.need:first-child{border-top:0}
+.need h3{font-size:18px;font-weight:500;color:var(--navy)}
+.need p{margin-top:6px;color:var(--ink-700);font-size:14.5px;max-width:68ch}
+.need.done h3{color:var(--ink-500)}
+.need-actions{display:flex;gap:10px}
+@media(max-width:820px){.need{grid-template-columns:minmax(0,1fr);gap:12px;padding:22px 20px}}
+
+/* ---------- launch status ---------- */
+.road{padding:30px 30px 22px}
+.road-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
+.countdown{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.countdown .n{font-size:52px;font-weight:300;letter-spacing:-.02em;line-height:1;color:var(--navy)}
+.countdown .l{font-size:15px;color:var(--ink-700)}
+.road-sum{margin-top:8px;color:var(--ink-500);font-size:14px}
+.lanes{margin-top:18px}
+.lane{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center;padding:12px 0;border-top:1px solid var(--ink-100)}
+.lane-name{font-size:14px;font-weight:500;color:var(--navy);line-height:1.3}
+.lane-name span{display:block;font-size:12px;font-weight:400;color:var(--ink-500)}
+.cells{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.cell{--phc:var(--ph0);position:relative;overflow:hidden;border:1px solid var(--ink-100);border-radius:12px;background:#fff;padding:12px 12px 10px;text-align:left;cursor:pointer;min-height:84px}
+.cell::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--phc)}
+.cell:active{transform:scale(.97)}
+.cell.p1{--phc:var(--ph1)}.cell.p2{--phc:var(--ph2)}.cell.p3{--phc:var(--ph3)}
+.cell .id{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:600;color:var(--ink-500)}
+.cell .flag{width:8px;height:8px;border-radius:50%}
+.cell .flag.on{background:var(--coral)}.cell .flag.warn{background:var(--amber)}
+.cell .v{margin-top:4px;font-size:24px;font-weight:300;letter-spacing:-.02em;line-height:1.1;color:var(--navy);white-space:nowrap}
+.cell .v small{font-size:11.5px;font-weight:600;letter-spacing:0;margin-left:4px}
+.cell .v small.up{color:var(--teal-ink)}.cell .v small.dn{color:var(--coral-deep)}
+.cell .v.pt{color:var(--ink-500)}.cell .v small.pt{color:var(--lavender-ink)}
+.cell .v.none{color:var(--ink-300)}
+.cell .ph{font-size:12px;color:var(--ink-500);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.key-row{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:10px;padding-top:14px;border-top:1px solid var(--ink-100);font-size:13px;color:var(--ink-700)}
+.key-row span{display:flex;align-items:center;gap:8px}
+.key-row .dot{width:8px;height:8px;border-radius:50%}
+@media(max-width:760px){.lane{grid-template-columns:minmax(0,1fr);gap:8px}.road{padding:22px 16px}.cells{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.cell{padding:10px 8px 8px;min-height:76px}.cell .ph{font-size:11px}.cell .v{font-size:21px}.cell .v small{font-size:10.5px;margin-left:2px}}
+
+/* ---------- split: 100 payments + safety ---------- */
+.split{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px;margin-top:64px}
+.split>section{display:flex;flex-direction:column}.split>section>.panel{flex:1}
+.split>section{margin-top:0}
+@media(max-width:1060px){.split{grid-template-columns:minmax(0,1fr);gap:64px}}
+.waffle-panel{padding:30px}
+.seg{display:inline-flex;padding:4px;background:var(--surface);border-radius:999px;gap:2px}
+.seg button{border:0;background:transparent;padding:7px 16px;border-radius:999px;font-size:13.5px;font-weight:500;color:var(--ink-500);cursor:pointer;transition:background var(--t-micro) var(--ease-out),color var(--t-micro) var(--ease-out),box-shadow var(--t-micro) var(--ease-out)}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--navy);box-shadow:var(--sh-xs)}
+.waffle-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:32px;align-items:center;margin-top:26px}
+.waffle{display:grid;grid-template-columns:repeat(10,18px);gap:6px}
+.dot{width:18px;height:18px;border-radius:50%;background:var(--ink-100);box-shadow:inset 0 0 0 1.5px var(--ink-200);
+  transition:background var(--t-ui) var(--ease-out),box-shadow var(--t-ui) var(--ease-out);transition-delay:var(--d,0ms)}
+.dot.ok{background:var(--teal);box-shadow:none}.dot.bad{background:var(--coral-deep);box-shadow:none}
+.tally{display:grid;gap:16px}
+.tally div{display:grid;grid-template-columns:14px auto;column-gap:12px;align-items:baseline}
+.tally i{width:12px;height:12px;border-radius:50%;display:block;transform:translateY(-2px)}
+.tally .n{font-size:34px;font-weight:300;letter-spacing:-.02em;line-height:1;color:var(--navy)}
+.tally .l{grid-column:2;font-size:13.5px;color:var(--ink-500);margin-top:4px}
+.waffle-say{margin-top:24px;padding-top:20px;border-top:1px solid var(--ink-100);font-size:15px;color:var(--ink-700);max-width:60ch}
+@media(max-width:520px){.waffle{grid-template-columns:repeat(10,14px);gap:6px}.dot{width:14px;height:14px}.waffle-row{grid-template-columns:minmax(0,1fr);gap:22px}.waffle-panel{padding:22px}}
+.checks{padding:26px 28px 22px}
+.checks h3{font-size:17px;font-weight:500;color:var(--navy);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.checks ul{list-style:none;margin:14px 0 0;padding:0}
+.checks li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--ink-100);font-size:14px;color:var(--ink-700)}
+.checks li:first-child{border-top:0}
+.checks li svg{width:20px;height:20px;color:var(--teal)}
+.checks li b{font-weight:600;color:var(--navy);white-space:nowrap;font-variant-numeric:tabular-nums}
+.checks .feeds-h{margin-top:20px;font-size:13px;font-weight:600;color:var(--ink-700)}
+.checks .feeds li{grid-template-columns:minmax(0,1fr) auto}
+.checks .feeds b.na{font-weight:500;color:var(--ink-400)}
+
+/* ---------- cash and time ---------- */
+.money{padding:30px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.stat{padding:0 28px;border-left:1px solid var(--ink-100)}
+.stat:first-child{padding-left:0;border-left:0}
+.stat .v{font-size:44px;font-weight:300;letter-spacing:-.02em;line-height:1;color:var(--navy);white-space:nowrap}
+.stat .v small{font-size:20px;color:var(--ink-500);margin-left:4px}
+.stat .l{margin-top:10px;font-size:14px;color:var(--ink-700)}
+.delta{margin-top:10px;display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--teal-ink)}
+.delta svg{width:14px;height:14px}
+@media(max-width:720px){.stats{grid-template-columns:minmax(0,1fr);gap:24px}.stat{padding:0;border-left:0}.money{padding:22px}}
+.savings{margin-top:30px;padding-top:24px;border-top:1px solid var(--ink-100)}
+.savings-top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.savings-top strong{font-size:17px;font-weight:500;color:var(--navy)}
+.savings-top span{font-size:13.5px;color:var(--ink-500)}
+.meter{margin-top:14px;height:12px;border-radius:999px;background:rgba(242,112,89,.14);position:relative;overflow:hidden}
+.meter i{position:absolute;inset:0 auto 0 0;width:100%;border-radius:999px;background:var(--coral);transform-origin:left;transform:scaleX(0);transition:transform 1100ms var(--ease-out)}
+.meter .tick{position:absolute;top:0;bottom:0;width:2px;background:#fff}
+.savings p{margin-top:12px;font-size:13.5px;color:var(--ink-500);max-width:70ch}
+</style>
+</head>
+<body>
+<!--
+THESIS: The sponsor knows in one minute if Cash App beats Legacy tool, if the cash is safe, and what needs his signature.
+OWN-WORLD: Hours design system (pinned). Phase ramp from the rollout plan. White panels on #F5F3F0, coral primary, teal for good.
+STORY: result, decisions, launch state, 100 payments, safety, cash and time. Ask the data from any point.
+FIRST VIEWPORT: sunrise hero: result sentence left, 10-week chart right with scrubber, tooltip and table view.
+FORM: user-pinned design system over the roll; seed key d57ebaee.
+FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
+-->
+<header class="top">
+  <div class="wrap">
+    <span class="brand"><span class="mark" aria-hidden="true"></span>Cash App</span>
+    <nav class="tabs" aria-label="Views">
+      <button aria-pressed="true">Finance VP</button>
+      <button disabled title="Built next">OTC manager <span class="soon">Next</span></button>
+      <button disabled title="Built after the OTC manager view">Analyst <span class="soon">Later</span></button>
+    </nav>
+    <div class="right">
+      <button class="switch" id="srcSwitch" role="switch" aria-checked="false"><span class="track" aria-hidden="true"></span><span class="lbl">Sources</span><span class="sr">Show sources</span></button>
+      <button class="btn primary sm ask" data-ask aria-expanded="false" aria-controls="chat"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span class="lbl">Ask the data</span></button>
+      <span class="syn" title="All numbers are invented to show the design.">Synthetic<span class="xs"> data</span></span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero" aria-labelledby="headline">
+    <span class="glow a" aria-hidden="true"></span><span class="glow b" aria-hidden="true"></span>
+    <div class="h-in">
+      <p class="greet" id="greet">Good morning.</p>
+      <h1 id="headline" aria-live="polite"></h1>
+      <p class="sub" id="subline"></p>
+      <div>
+        <div class="legend" aria-hidden="true"><span><i class="key"></i>Cash App</span><span><i class="key hr"></i>Legacy tool</span><span><i class="key goal"></i>Goal</span></div>
+        <p class="source"><b>Source:</b> warehouse and dbt. Correct means equal to what settled in D365 after analyst approval. Legacy tool: same payments. Scope: US, Bank A.</p>
+      </div>
+    </div>
+    <div class="glass">
+      <svg id="chart" viewBox="0 0 600 290" role="img" aria-label="Correct matches per 100 payments by week. Cash App against Legacy tool. Table view below.">
+        <defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+        <g class="axis" id="axis"></g>
+        <line class="goal-line" id="goalLine"/><text class="goal-lbl" id="goalLbl">Goal 80</text>
+        <path id="caArea" fill="url(#area)" class="after"/>
+        <path id="hrLine"/>
+        <path id="caLine" class="draw"/>
+        <line id="cursor"/>
+        <g id="hrMk" class="mk after"><circle r="6" fill="rgba(255,255,255,.75)" stroke="#E0688A" stroke-width="2"/></g>
+        <g id="caMk" class="mk after"><circle r="15" fill="#fff"/><text id="caVal" text-anchor="middle" dy="5" style="font:600 14px var(--font);fill:var(--coral-deep)"></text></g>
+        <text class="end-lbl hr after" id="hrLbl"></text>
+      </svg>
+      <div class="ctip" id="ctip" aria-hidden="true"></div>
+      <div class="scrub">
+        <button class="step" id="prev" aria-label="Previous week"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <label class="sr" for="week">Week</label>
+        <input type="range" id="week" min="0" max="9" step="1" value="9">
+        <button class="step" id="next" aria-label="Next week"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+        <output id="weekOut" for="week"></output>
+      </div>
+      <details class="tview"><summary><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>Show as table</summary><table id="tview"></table></details>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="needsH">
+    <div class="sec-head"><div><h2 id="needsH">What needs you</h2><p id="needsCount">Two decisions and one update.</p></div></div>
+    <ol class="panel needs stag">
+      <li class="need" id="need1">
+        <span class="badge coral">Your sign-off</span>
+        <div><h3>EDI 820 batch payments: ready for Takeover</h3>
+          <p>All release gate checks pass, through the February month-end. If you approve, Legacy tool stops for this payment type. Analysts then see only Cash App.</p></div>
+        <div class="need-actions"><button class="btn primary" data-open="US-2">Review the gate</button></div>
+      </li>
+      <li class="need">
+        <span class="badge amber">Decide <span class="when">by quarter end</span></span>
+        <div><h3>Legacy tool contract notice</h3>
+          <p>US needs 6 more sub-segments in Takeover before Legacy tool can stop. That will not occur before the notice date. Renew for a short term, or use safe mode from 1 July?</p></div>
+        <div class="need-actions"><button class="btn secondary" data-scroll="road">See launch status</button></div>
+      </li>
+      <li class="need">
+        <span class="badge lav">Update</span>
+        <div><h3>Short pays and credits moved back one phase</h3>
+          <p>On 4 March, one payment posted to the wrong customer in D365. Same-day stop: back to Running. We reversed the payment that day. The fix is in review.</p></div>
+        <div class="need-actions"><button class="btn secondary" data-open="US-3">What happened</button></div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="sec" id="road" aria-labelledby="roadH">
+    <div class="sec-head"><div><h2 id="roadH">Launch status</h2><p>Each cell: phase colour, North Star, and the difference to Legacy tool. Select a cell for its gate checks.</p></div></div>
+    <div class="panel road reveal">
+      <div class="road-top">
+        <div class="countdown"><span class="n" id="days"></span><span class="l">days to 1 July. Then, work not in Takeover goes back to manual.</span></div>
+      </div>
+      <p class="road-sum" id="roadSum"></p>
+      <div class="lanes" id="lanes"></div>
+      <div class="key-row" aria-label="Legend">
+        <span><i class="sw" style="background:var(--ph0)"></i>Not started</span><span><i class="sw" style="background:var(--ph1)"></i>Running</span>
+        <span><i class="sw" style="background:var(--ph2)"></i>Showing</span><span><i class="sw" style="background:var(--ph3)"></i>Takeover</span>
+        <span><i class="dot" style="background:var(--coral)"></i>Needs your sign-off</span><span><i class="dot" style="background:var(--amber)"></i>Moved back</span>
+        <span><span class="partial">1 wk</span>Partial: under 2 weeks of data</span>
+      </div>
+      <p class="source"><b>Source:</b> phase register and the gate scorecard in Power BI. The team checks gates daily. Each KPI needs 2 weeks of data.</p>
+    </div>
+  </section>
+
+  <div class="split">
+    <section aria-labelledby="hundredH">
+      <div class="sec-head"><div><h2 id="hundredH">Out of every 100 payments</h2><p id="hundredSub">Last week, US.</p></div></div>
+      <div class="panel waffle-panel reveal">
+        <div class="seg" role="group" aria-label="Compare"><button aria-pressed="true" data-sys="ca">Cash App</button><button aria-pressed="false" data-sys="hr">Legacy tool</button></div>
+        <div class="waffle-row">
+          <div class="waffle" id="waffle" role="img" aria-label=""></div>
+          <div class="tally">
+            <div><i style="background:var(--teal)"></i><span class="n" id="tOk">0</span><span class="l">Correct</span></div>
+            <div><i style="background:var(--coral-deep)"></i><span class="n" id="tBad">0</span><span class="l">Wrong</span></div>
+            <div><i style="background:var(--ink-100);box-shadow:inset 0 0 0 1.5px var(--ink-300)"></i><span class="n" id="tPass">0</span><span class="l">To an analyst</span></div>
+          </div>
+        </div>
+        <p class="waffle-say" id="waffleSay"></p>
+        <p class="source"><b>Source:</b> warehouse and dbt, against D365 settlements. "To an analyst" means no suggestion. The payment goes to the exception queue.</p>
+      </div>
+    </section>
+    <section aria-labelledby="safeH">
+      <div class="sec-head"><div><h2 id="safeH">Nothing lost, nothing twice</h2><p>Last 7 days.</p></div></div>
+      <div class="panel checks reveal">
+        <h3>All feeds <span class="badge teal"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:13px;height:13px"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.6 2.5L16 9.5"/></svg>All clear</span></h3>
+        <ul id="safeList"></ul>
+        <p class="feeds-h">By feed</p>
+        <ul class="feeds">
+          <li><span>US · Bank A</span><b>35 of 35 files</b></li>
+          <li><span>EMEA · Bank B</span><b>12 of 12 files</b></li>
+          <li><span>APAC</span><b class="na">Starts 17 May</b></li>
+        </ul>
+        <p class="source"><b>Source:</b> AWS CloudWatch alarms on bank files, duplicates, D365 postings and data freshness.</p>
+      </div>
+    </section>
+  </div>
+
+  <section class="sec" aria-labelledby="moneyH">
+    <div class="sec-head"><div><h2 id="moneyH">Cash and time</h2><p>Last week, US. Against the Legacy tool baseline.</p></div></div>
+    <div class="panel money reveal">
+      <div class="stats">
+        <div class="stat"><div class="v">$1.84<small>M</small></div><div class="l">Unapplied cash</div><div class="delta"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>$770k less than baseline</div></div>
+        <div class="stat"><div class="v">2.4<small>days</small></div><div class="l">Bank to invoice in D365</div><div class="delta"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>1.2 days faster</div></div>
+        <div class="stat"><div class="v">41<small>hours</small></div><div class="l">Analyst time saved</div><div class="delta"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>About one full-time analyst</div></div>
+      </div>
+      <div class="savings">
+        <div class="savings-top"><strong>$124k a year saved so far</strong><span>Goal: $500k a year</span></div>
+        <div class="meter" role="img" aria-label="124 thousand of 500 thousand dollars a year"><i id="saveBar"></i><span class="tick" style="left:50%"></span></div>
+        <p>Staff time only. Licence savings start when Legacy tool stops for all of US.</p>
+      </div>
+      <p class="source"><b>Source:</b> D365 settlements and open AR (unapplied cash, time to match). PostHog review timing (analyst time). Business case model (savings).</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot"><div class="wrap"><span class="brand"><span class="mark" aria-hidden="true"></span>Cash App</span></div></footer>
+
+<script>
+{
+"use strict";
+/* ================= Cash App: synthetic data, shared by every view =================
+   Scenario: status on 15 March 2027 (last full week: 8 March). Design prototype only.
+   To use real data: replace the arrays below with the warehouse (dbt) output in the same shape. */
+const TODAY="2027-03-15",CUTOFF="2027-05-17",DEADLINE="2027-07-01",DOMAIN=["2026-11-01","2027-12-15"],GOAL=80;
+const PH=["Not started","Running","Showing","Takeover"];
+const P="pass",W="wait",F="fail";
+
+/* Weekly North Star, US (all sub-segments Cash App sees). ok = correct per 100, bad = wrong per 100 */
+const WEEKS=["4 Jan","11 Jan","18 Jan","25 Jan","1 Feb","8 Feb","15 Feb","22 Feb","1 Mar","8 Mar"];
+const WEEKS_LONG=["4 January","11 January","18 January","25 January","1 February","8 February","15 February","22 February","1 March","8 March"];
+const CA={ok:[38,41,45,47,52,54,57,58,62,63],bad:[4,4,3,3,3,2,3,2,2,2]};
+const HR={ok:[51,51,50,51,51,50,52,51,51,51],bad:[9,8,9,9,10,9,8,9,9,9]};
+
+const MONEY={unapplied:"$1.84M",unappliedDelta:"$770k less than baseline",ttm:"2.4",ttmDelta:"1.2 days faster",hours:"41",hoursNote:"About one full-time analyst",saved:124,goal:500};
+const SAFE=[["Bank files read in full","47 of 47"],["Payments applied twice","0"],["Journals posted to D365 first time","99.7%"],["Open invoices refreshed","14 min ago"]];
+
+const takeGate=v=>[
+ ["Wrong suggestions","Q1 · max 1 in 100",v[0],P],["Wrong customer","Q2 · must be 0",v[1],P],
+ ["Match suggestions vs Legacy tool","Q3 · same or more",v[2],P],["North Star vs Legacy tool","Q4 · same or more",v[3],P],
+ ["Zero-touch postings","O1 · min 998 of 1,000",v[4],P],["Analyst time vs Legacy tool","O2 · max 10% slower",v[5],P],
+ ["Exception queue","O3 · not growing 2 weeks",v[6],P],["Items older than 5 days","O4 · none",v[7],P],
+ ["Workload","O5 · max 80% of capacity",v[8],P],["Work outside Cash App","A1 · under 2 in 100",v[9],P]];
+const showGate=(a,b,c,sa,sb,sc,cx)=>[["Wrong suggestions",cx?"Q1 · max 3 in 100 (complex)":"Q1 · max 1 in 100",a,sa],["Wrong customer","Q2 · must be 0",b,sb],["Match suggestions vs Legacy tool","Q3 · max 5% fewer",c,sc]];
+
+const SEGS=[
+ {id:"US",short:"U",name:"US",bank:"Bank A",running:"2026-12-10",safety:[["Files","35 of 35"],["Applied twice","0"],["D365 first time","99.7%"]],subs:[
+  {n:1,t:"EDI 820, one invoice",d:"One invoice reference in D365, exact amount, billed customer pays.",s:"2027-01-25",k:"2027-03-01",ph:3,hist:[[1,"2026-12-10","2027-01-20"],[2,"2027-01-20","2027-02-22"],[3,"2027-02-22"]],ns:[80,62],vol:1120,
+   since:"In Takeover since 22 February.",
+   gate:{to:"watch",kpi:[["Wrong suggestions","Back if over 3 in 100","0.4 in 100",P],["Wrong customer","Same-day stop if 1 posts","0",P],["Zero-touch postings","Back if under 990 of 1,000","999",P],["Work outside Cash App","Back if over 5 in 100","0.8 in 100",P]]},next:"Daily watch. All clear."},
+  {n:2,t:"EDI 820, batch payments",d:"One payment covers many invoices, for example a monthly batch.",s:"2027-02-01",k:"2027-03-08",ph:2,ready:1,hist:[[1,"2026-12-10","2027-02-01"],[2,"2027-02-01"]],ns:[67,54],vol:640,
+   gate:{to:"Takeover",min:[["4 weeks in Showing, with a month-end","6 weeks",P],["1,000 suggestions reviewed","1,412",P]],kpi:takeGate(["0.6 in 100","0","68 vs 63","67 vs 54","999","6% faster","Smaller","0","64%","1.2 in 100"])},next:"Ready for sign-off. All checks pass."},
+  {n:3,t:"EDI 820, short pays and credits",c:1,d:"Short pays, discounts, credit notes, partial payments.",s:"2027-02-08",k:"2027-03-22",ph:1,back:1,hist:[[1,"2026-12-10","2027-02-08"],[2,"2027-02-08","2027-03-04"],[1,"2027-03-04"]],ns:[41,34],vol:310,
+   note:"On 4 March, one wrong-customer match posted to D365. Same-day stop: back to Running. We reversed the payment that day. Cause: two customers share a parent account. The fix is in review. The full gate starts again.",
+   gate:{to:"Showing",min:[["500 payments backtested","500",P],["2 weeks quiet after the fix","Not started",W]],kpi:showGate("2.1 in 100","1 on 4 Mar","3% fewer",P,F,P,1)},next:"Moved back on 4 Mar. Fix in review."},
+  {n:4,t:"Checks with a reference",d:"Lockbox checks with the invoice reference captured.",s:"2027-02-16",k:"2027-03-23",ph:2,hist:[[1,"2026-12-10","2027-02-16"],[2,"2027-02-16"]],ns:[59,50],vol:420,
+   gate:{to:"Takeover",min:[["4 weeks in Showing, with a month-end","Week 4 of 4",W],["1,000 suggestions reviewed","742",W]],kpi:takeGate(["0.8 in 100","0","64 vs 63","59 vs 50","998","4% slower","Same","0","71%","1.8 in 100"])},next:"Gate review on 22 Mar."},
+  {n:5,t:"Checks, reference missing",c:1,d:"Checks with a missing or unclear reference.",s:"2027-02-22",k:"2027-04-05",ph:1,hist:[[1,"2026-12-10"]],ns:[33,31],vol:160,
+   gate:{to:"Showing",min:[["500 payments backtested","500",P],["2 weeks quiet matching","14 weeks",P]],kpi:showGate("2.6 in 100","0","7% fewer",P,P,W,1)},next:"Too few match suggestions (Q3)."},
+  {n:6,t:"Wires and ACH, email remittance",c:1,d:"No structured remittance. The invoice list comes by email.",s:"2027-03-01",k:"2027-04-12",ph:1,hist:[[1,"2026-12-10"]],ns:[29,31],vol:150,
+   gate:{to:"Showing",min:[["500 payments backtested","500",P],["2 weeks quiet matching","14 weeks",P]],kpi:showGate("2.9 in 100","0","11% fewer",P,P,W,1)},next:"Too few match suggestions (Q3)."},
+  {n:7,t:"No reference anywhere",c:1,d:"Amount-only matching, many accounts, parent company pays.",s:"2027-03-08",k:"2027-04-19",ph:1,hist:[[1,"2026-12-10"]],ns:[12,18],vol:46,
+   gate:{to:"Showing",min:[["500 payments backtested","318",W],["2 weeks quiet matching","14 weeks",P]],kpi:showGate("3.8 in 100","0","24% fewer",W,P,W,1)},next:"Backtest in progress."}
+ ]},
+ {id:"EMEA",short:"E",name:"EMEA",bank:"Bank B",running:"2027-03-15",safety:[["Files","12 of 12"],["Applied twice","0"],["D365 first time","No postings yet"]],subs:[
+  {n:1,t:"CAMT.053, one invoice",d:"Structured statement, one invoice reference, same currency.",s:"2027-04-19",k:"2027-05-24",ph:1,partial:"1 week of data",hist:[[1,"2027-03-08"]],ns:[66,58],vol:380,
+   gate:{to:"Showing",min:[["1,000 payments backtested","1,000",P],["2 weeks quiet matching","Week 1 of 2",W]],kpi:showGate("0.9 in 100","0","2% fewer",P,P,P)},next:"Started one week early."},
+  {n:2,t:"CAMT.053, batch payments",d:"One payment covers many invoices, same currency.",s:"2027-04-26",k:"2027-06-01",ph:1,partial:"1 week of data",hist:[[1,"2027-03-08"]],ns:[52,49],vol:170,
+   gate:{to:"Showing",min:[["1,000 payments backtested","612",W],["2 weeks quiet matching","Week 1 of 2",W]],kpi:showGate("1.4 in 100","0","6% fewer",W,P,W)},next:"Backtest in progress."},
+  {n:3,t:"BACS and Faster Payments notes",c:1,d:"Invoice numbers from free-text payment notes.",s:"2027-05-04",k:"2027-06-15",ph:0,next:"Waits for Bank B to confirm the BACS note layout."},
+  {n:4,t:"Credit notes, discounts, bank fees",c:1,d:"Domestic payments with adjustments.",s:"2027-05-10",k:"2027-06-21",ph:0,next:"Starts Running on 15 Mar."},
+  {n:5,t:"Email remittance",c:1,d:"No statement reference. PDF or Excel remittance.",s:"2027-05-17",k:"2027-06-28",ph:0,next:"Starts Running on 15 Mar."},
+  {n:6,t:"Cross-currency",c:1,d:"GBP, EUR, USD with FX or bank fee differences.",s:"2027-07-12",k:"2027-08-23",ph:0,next:"Starts Running on 15 Mar."},
+  {n:7,t:"No reference anywhere",c:1,d:"Parent and child accounts, amount-only matching.",s:"2027-07-19",k:"2027-08-31",ph:0,next:"Starts Running on 15 Mar."}
+ ]},
+ {id:"APAC",short:"A",name:"APAC",bank:"Regional banks",running:"2027-05-17",safety:null,subs:[
+  {n:1,t:"Domestic, one invoice",d:"One invoice reference, base currency, exact amount.",s:"2027-09-06",k:"2027-10-11",ph:0},
+  {n:2,t:"Domestic, batch payments",d:"One payment covers many invoices.",s:"2027-09-13",k:"2027-10-18",ph:0},
+  {n:3,t:"India tax withholding",c:1,d:"Payments reduced by TDS at standard rates.",s:"2027-09-20",k:"2027-11-01",ph:0},
+  {n:4,t:"Email remittance",c:1,d:"No statement reference. Emailed remittance.",s:"2027-09-27",k:"2027-11-08",ph:0},
+  {n:5,t:"Cross-border wires",c:1,d:"USD, SGD, HKD with fees and FX differences.",s:"2027-10-04",k:"2027-11-15",ph:0},
+  {n:6,t:"Parent pays for children",c:1,d:"A parent company pays for many entities.",s:"2027-10-11",k:"2027-11-22",ph:0},
+  {n:7,t:"No reference anywhere",c:1,d:"Unreferenced transfers, aliases, amount only.",s:"2027-10-18",k:"2027-11-29",ph:0}
+ ].map(x=>Object.assign(x,{next:"Starts Running on 17 May."}))}];
+
+const EVENTS=[
+ ["15 Mar",3,"US 2","passed all Takeover checks. Waits for sign-off."],
+ ["8 Mar",1,"EMEA 1 and 2","started Running, one week early."],
+ ["4 Mar",-1,"US 3","moved back to Running. One wrong-customer match posted. Reversed the same day."],
+ ["22 Feb",3,"US 1","started Takeover, one week early."],
+ ["16 Feb",2,"US 4","started Showing."],
+ ["8 Feb",2,"US 3","started Showing."],
+ ["1 Feb",2,"US 2","started Showing."],
+ ["20 Jan",2,"US 1","started Showing."]];
+
+/* ---------- derived ---------- */
+const ALL=SEGS.flatMap(g=>g.subs.map(s=>Object.assign(s,{seg:g,id:g.id+"-"+s.n,code:g.short+s.n})));
+const byId=id=>ALL.find(s=>s.id===id);
+const day=s=>Date.parse(s+"T00:00:00Z"),DAYMS=864e5;
+const fmtD=s=>new Date(day(s)).toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"});
+const DAYS_LEFT=Math.round((day(DEADLINE)-day(TODAY))/DAYMS);
+function planPh(s,d=TODAY){const t=day(d);return t<day(s.seg.running)?0:t<day(s.s)?1:t<day(s.k)?2:3}
+function phaseDate(s,p){return p===1?s.seg.running:p===2?s.s:s.k}
+function entered(s,p){const h=(s.hist||[]).filter(x=>x[0]===p);return h.length?h[h.length-1][1]:null}
+function planState(s){
+  const pp=planPh(s);
+  if(s.ph<pp){const late=Math.round((day(TODAY)-day(phaseDate(s,s.ph+1)))/DAYMS);if(late>0)return{k:"late",days:late,txt:`${late} days late`}}
+  if(s.ph>0&&s.ph>=pp){const e=entered(s,s.ph);if(e){const early=Math.round((day(phaseDate(s,s.ph))-day(e))/DAYMS);if(early>0)return{k:"ahead",days:-early,txt:`${early} days early`}}}
+  return{k:"ok",days:0,txt:"On plan"}}
+function nextPlan(s){if(s.ph===3)return"In Takeover";const p=s.ph+1;return`Plan: ${PH[p]} ${fmtD(phaseDate(s,p))}`}
+function gateList(s){return s.gate?[...(s.gate.min||[]).map(([t,v,st])=>[t,"Evidence",v,st]),...s.gate.kpi]:[]}
+function gateCount(s){const g=gateList(s);return{met:g.filter(x=>x[3]===P).length,all:g.length}}
+function attn(s){return !!(s.ready||s.back||planState(s).k==="late")}
+function dataForClaude(extra){
+  return JSON.stringify(Object.assign({today:TODAY,scope_cutoff:CUTOFF,highradius_ends:DEADLINE,days_left:DAYS_LEFT,note:"Synthetic data for a design prototype.",
+    subsegments:ALL.map(s=>({id:`${s.seg.name} ${s.n}`,name:s.t,complex:!!s.c,phase:PH[s.ph],plan_phase_today:PH[planPh(s)],against_plan:planState(s).txt,
+      planned:{running:s.seg.running,showing:s.s,takeover:s.k},north_star:s.ns?{cash_app:s.ns[0],highradius:s.ns[1],partial:s.partial||null}:null,payments_per_week:s.vol||0,
+      ready_for_signoff:!!s.ready,moved_back:!!s.back,note:s.note||null,next:s.next||null,
+      gate:s.gate?{to:s.gate.to,checks:gateList(s).map(([t,r,v,st])=>({check:t,rule:r,value:v,status:st}))}:null})),
+    weekly_north_star_us:WEEKS.map((w,i)=>({week:w,cash_app:CA.ok[i],cash_app_wrong:CA.bad[i],highradius:HR.ok[i],highradius_wrong:HR.bad[i]})),
+    cash_and_time:MONEY,safety_last_7_days:SAFE,events:EVENTS.map(e=>`${e[0]}: ${e[2]} ${e[3]}`)},extra||{}));
+}
+
+/* ================= Cash App kit: helpers, tooltip, motion, sheet, tiles, chat ================= */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const REDUCE=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const I={
+ tick:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+ x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg>',
+ ok:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.6 2.5L16 9.5"/></svg>',
+ arr:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>',
+ close:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+ chat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>',
+ send:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+ out:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>',
+ down:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>',
+ up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>'};
+const cb=s=>`<span class="cb ${s}" aria-hidden="true">${s===P?I.tick:s===F?I.x:""}</span>`;
+
+/* ---------- top bar state ---------- */
+addEventListener("scroll",()=>{const t=$(".top");if(t)t.classList.toggle("scrolled",scrollY>8)},{passive:true});
+
+/* ---------- motion: reveal once, children stagger ---------- */
+const Motion={
+  io:null,
+  observe(root=document){
+    if(!this.io)this.io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");this.io.unobserve(e.target)}}),{threshold:.2,rootMargin:"0px 0px -6% 0px"});
+    $$(".reveal:not(.in),.stag:not(.in)",root).forEach(el=>{
+      if(el.classList.contains("stag"))[...el.children].forEach((c,i)=>c.style.setProperty("--i",Math.min(i,14)));
+      if(REDUCE){el.classList.add("in");return}
+      this.io.observe(el)});
+  },
+  count(el,to,{dur=700,fmt=v=>Math.round(v)}={}){ // number count-up, once
+    if(REDUCE){el.textContent=fmt(to);return}
+    const t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);el.textContent=fmt(to*e);if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f);
+  }
+};
+
+/* ---------- tooltip: [data-tip] holds trusted, page-built HTML ---------- */
+const Tip={
+  el:null,
+  init(){
+    this.el=document.createElement("div");this.el.className="tip";this.el.setAttribute("role","tooltip");document.body.appendChild(this.el);
+    const show=(t,x,y)=>this.show(t.dataset.tip,x,y);
+    document.addEventListener("pointermove",e=>{const t=e.target.closest("[data-tip]");if(t&&e.pointerType==="mouse")show(t,e.clientX,e.clientY);else if(!t)this.hide()});
+    document.addEventListener("focusin",e=>{const t=e.target.closest("[data-tip]");if(t){const r=t.getBoundingClientRect();show(t,r.left+r.width/2,r.bottom)}});
+    document.addEventListener("focusout",()=>this.hide());
+    addEventListener("scroll",()=>this.hide(),{passive:true});
+  },
+  show(html,x,y){const el=this.el;el.innerHTML=html;el.classList.add("on");
+    const r=el.getBoundingClientRect();let l=x+14,t=y+16;
+    if(l+r.width>innerWidth-12)l=x-r.width-14;if(t+r.height>innerHeight-12)t=y-r.height-14;
+    el.style.left=Math.max(12,l)+"px";el.style.top=Math.max(12,t)+"px"},
+  hide(){if(this.el)this.el.classList.remove("on")}
+};
+
+/* ---------- gate sheet ---------- */
+const Sheet={
+  el:null,scrim:null,last:null,cur:null,approveFn:null,
+  init(){
+    this.scrim=document.createElement("div");this.scrim.className="scrim";
+    this.el=document.createElement("aside");this.el.className="sheet";this.el.setAttribute("role","dialog");this.el.setAttribute("aria-modal","true");this.el.setAttribute("aria-hidden","true");this.el.setAttribute("aria-labelledby","shT");
+    this.el.innerHTML=`<div class="s-head"><button class="close" data-close aria-label="Close">${I.close}</button><span class="badge neutral" id="shSeg"></span><h3 id="shT"></h3><p id="shD"></p><div class="s-meta" id="shM"></div><div class="journey" id="shJ"></div></div><div class="s-body" id="shB"></div><div class="s-foot" id="shF"></div>`;
+    document.body.append(this.scrim,this.el);
+    this.scrim.addEventListener("click",()=>this.close());
+    this.el.addEventListener("click",e=>{if(e.target.closest("[data-close]"))this.close();if(e.target.closest("#approve")&&this.approveFn)this.approveFn(this.cur)});
+    document.addEventListener("keydown",e=>{if(!this.el.classList.contains("open"))return;
+      if(e.key==="Escape"){e.stopPropagation();this.close()}
+      if(e.key==="Tab"){const f=$$("button:not([disabled]),a[href]",this.el).filter(b=>b.offsetParent!==null);if(!f.length)return;const a=f[0],z=f[f.length-1];
+        if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+  },
+  open(id,trigger,{canApprove=false}={}){
+    const s=byId(id);if(!s)return;this.cur=s;this.last=trigger||document.activeElement;
+    const ps=planState(s);
+    $("#shSeg").textContent=`${s.seg.name} · ${s.seg.bank} · sub-segment ${s.n}${s.c?" · complex":""}`;
+    $("#shT").textContent=s.t;$("#shD").textContent=s.d;
+    $("#shM").innerHTML=(s.ns?`<span>North Star <b>${s.ns[0]}</b> vs Legacy tool <b>${s.ns[1]}</b></span>`:"")+(s.partial?`<span class="partial">Partial: ${s.partial}</span>`:"")+(s.vol?`<span><b>${s.vol.toLocaleString("en-US")}</b> payments a week</span>`:"")+`<span class="plan ${ps.k}">${ps.txt}</span>`;
+    $("#shJ").innerHTML=s.ph?PH.slice(1).map((n,i)=>`<span class="${i+1===s.ph?"on":""}">${n}</span>`).join(I.arr):`<span>Not started</span>`;
+    let b="",f="";
+    if(s.note)b+=`<div class="note"><strong>What happened on 4 March</strong>${esc(s.note)}</div>`;
+    if(s.ph===3&&s.since)b+=`<div class="note calm"><strong>Cash App only</strong>${esc(s.since)} One wrong-customer match in D365 moves it back to Showing that day.</div>`;
+    if(s.gate){
+      const rows=l=>`<ul class="gates">${l.map(([t,r,v,st])=>`<li>${cb(st)}<div><div class="t">${t}</div><div class="r">${r}</div></div><div class="v">${v}</div></li>`).join("")}</ul>`;
+      if(s.gate.min)b+=`<p class="gt">Enough evidence</p>`+rows(s.gate.min.map(([t,v,st])=>[t,v,st===P?"Met":"Not yet",st]));
+      b+=`<p class="gt">${s.gate.to==="watch"?"Daily watch: one failed check moves it back":"Release gate to "+s.gate.to}</p>`+rows(s.gate.kpi);
+      const gc=gateCount(s);
+      if(s.ready&&canApprove)f=`<button class="btn primary" id="approve">Approve Takeover</button><button class="btn secondary" data-close>Not yet</button><span class="grow"></span><span style="flex-basis:100%">Prototype: nothing is sent. The real view tells the delivery lead and the AR manager, and logs your sign-off.</span>`;
+      else if(s.ready)f=`<span class="grow">${gc.met} of ${gc.all} checks pass. Sign-off: Finance VP.</span><button class="btn secondary sm" data-close>Close</button>`;
+      else f=`<span class="grow">${gc.met} of ${gc.all} checks pass.${s.ph<3?" No action for you.":""}</span><button class="btn secondary sm" data-close>Close</button>`;
+    }else{
+      b+=`<div class="note calm"><strong>Not started</strong>${esc(s.next||"")} First it runs quietly next to Legacy tool. The team sees no change.</div>`;
+      f=`<span class="grow">${nextPlan(s)}</span><button class="btn secondary sm" data-close>Close</button>`;
+    }
+    $("#shB").innerHTML=b;$("#shF").innerHTML=f;$("#shB").scrollTop=0;
+    this.el.classList.add("open");this.scrim.classList.add("open");this.el.setAttribute("aria-hidden","false");Tip.hide();
+    setTimeout(()=>$(".close",this.el).focus({preventScroll:true}),40);
+  },
+  close(){if(!this.el.classList.contains("open"))return;this.el.classList.remove("open");this.scrim.classList.remove("open");this.el.setAttribute("aria-hidden","true");if(this.last)this.last.focus({preventScroll:true})}
+};
+
+/* ---------- tiles: specs from the page (trusted) or from Claude (escaped) ---------- */
+function tileHTML(spec,meta={}){
+  const by=meta.by?`<span class="by">${esc(meta.by)}</span>`:"";
+  const x=meta.rm?`<button class="x" data-rm="${esc(meta.rm)}" aria-label="Remove tile">${I.close}</button>`:"";
+  let body="";
+  if(spec.kind==="stat")body=`<div class="t-stat"><div class="v">${esc(spec.value)}${spec.unit?`<small>${esc(spec.unit)}</small>`:""}</div></div>`;
+  else if(spec.kind==="bars"){
+    const rows=spec.rows||[],max=+spec.max||Math.max(1,...rows.map(r=>Math.max(+r.value||0,+r.compare||0)));
+    const two=rows.some(r=>r.compare!=null),names=spec.series||[];
+    body=(two?`<div class="legend-s"><span><i class="sw" style="background:var(--coral)"></i>${esc(names[0]||"Value")}</span><span><i style="width:2px;height:12px;background:var(--ink-700);display:inline-block"></i>${esc(names[1]||"Compare")}</span></div>`:"")+
+    `<div class="bars">${rows.slice(0,24).map(r=>{const tip=`<div class="tt">${esc(r.label)}</div><div class="tr"><i class="k" style="color:var(--coral)"></i><b>${esc(r.value)}${esc(spec.unit||"")}</b>${esc(names[0]||"")}</div>${r.compare!=null?`<div class="tr"><i class="k" style="color:#fff;opacity:.6"></i><b>${esc(r.compare)}${esc(spec.unit||"")}</b>${esc(names[1]||"")}</div>`:""}`;
+      return `<div class="bar-r" tabindex="0" data-tip="${esc(tip)}"><span>${esc(r.label)}</span><div class="bar-t"><i style="width:${Math.min(100,100*(+r.value||0)/max)}%"></i>${r.compare!=null?`<u style="left:${Math.min(100,100*(+r.compare)/max)}%"></u>`:""}</div><span class="val">${esc(r.value)}${esc(spec.unit||"")}${r.compare!=null?` <small>vs ${esc(r.compare)}</small>`:r.note?` <small>${esc(r.note)}</small>`:""}</span></div>`}).join("")}</div>`}
+  else if(spec.kind==="table")body=`<table class="ttab"><thead><tr>${(spec.columns||[]).map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${(spec.cells||[]).slice(0,30).map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")||`<tr><td colspan="9">No rows</td></tr>`}</tbody></table>`;
+  else body=`<p class="t-note">This tile type is not known.</p>`;
+  const wide=spec.kind==="bars"||((spec.columns||[]).length>3);
+  return `<article class="panel tile ${wide?"w2":""}"><div class="tile-h"><div><h4>${esc(spec.title)}</h4>${by}</div>${x}</div>${body}${spec.note?`<p class="t-note">${esc(spec.note)}</p>`:""}</article>`;
+}
+function cleanSpec(x){if(!x||typeof x!=="object")return null;const k=["stat","bars","table"].includes(x.kind)?x.kind:null;if(!k)return null;
+  const s={title:String(x.title||"Tile").slice(0,80),kind:k};
+  if(k==="stat"){s.value=String(x.value??"").slice(0,20);s.unit=x.unit?String(x.unit).slice(0,20):""}
+  if(k==="bars"){s.rows=(Array.isArray(x.rows)?x.rows:[]).slice(0,24).map(r=>({label:String(r.label||"").slice(0,48),value:+r.value||0,...(r.compare!=null&&isFinite(+r.compare)?{compare:+r.compare}:{})}));s.max=isFinite(+x.max)&&+x.max>0?+x.max:undefined;s.unit=x.unit?String(x.unit).slice(0,6):"";s.series=Array.isArray(x.series)?x.series.slice(0,2).map(v=>String(v).slice(0,24)):undefined}
+  if(k==="table"){s.columns=(Array.isArray(x.columns)?x.columns:[]).slice(0,6).map(c=>String(c).slice(0,30));s.cells=(Array.isArray(x.cells)?x.cells:[]).slice(0,30).map(r=>(Array.isArray(r)?r:[]).slice(0,6).map(c=>String(c).slice(0,60)))}
+  if(x.note)s.note=String(x.note).slice(0,140);return s}
+const TILE_TOOL={name:"make_tile",description:"Show a chart or table tile in the chat.",
+  inputSchema:{type:"object",properties:{title:{type:"string"},kind:{type:"string",enum:["stat","bars","table"]},value:{type:"string",description:"stat only"},unit:{type:"string"},note:{type:"string"},
+    series:{type:"array",items:{type:"string"},description:"bars: [value name, compare name]"},max:{type:"number"},
+    rows:{type:"array",items:{type:"object",properties:{label:{type:"string"},value:{type:"number"},compare:{type:"number"}},required:["label","value"]}},
+    columns:{type:"array",items:{type:"string"}},cells:{type:"array",items:{type:"array",items:{type:"string"}}}},required:["title","kind"]}};
+const NS_TILE=()=>({title:"North Star by sub-segment",kind:"bars",unit:"",series:["Cash App","Legacy tool"],max:100,
+  rows:ALL.filter(s=>s.ns).map(s=>({label:`${s.seg.name} ${s.n} · ${s.t.split(",")[0]}`,value:s.ns[0],compare:s.ns[1]}))});
+
+/* ---------- chat: Claude via the sample capability, example answers when not connected ---------- */
+const Chat={
+  opts:null,sample:null,busy:false,ctrl:null,hist:[],
+  mount(opts){
+    this.opts=opts;
+    const el=document.createElement("aside");el.className="chat";el.id="chat";el.setAttribute("role","dialog");el.setAttribute("aria-hidden","true");el.setAttribute("aria-labelledby","chT");
+    el.innerHTML=`<div class="s-head"><button class="close" id="chClose" aria-label="Close">${I.close}</button><h3 id="chT" style="margin-top:0">Ask the data</h3><p class="hint" id="chMode">Connecting.</p></div>
+      <div class="msgs" id="msgs" aria-live="polite"><p class="intro">${esc(opts.intro)}</p></div>
+      <div class="sugs" id="sugs">${opts.sugs.map(s=>`<button type="button">${esc(s)}</button>`).join("")}</div>
+      <form class="composer" id="composer"><label class="sr" for="q">Your question</label><textarea id="q" rows="1" placeholder="Ask a question"></textarea><button class="send" id="send" type="submit" aria-label="Send">${I.send}</button></form>`;
+    document.body.appendChild(el);this.el=el;this.msgs=$("#msgs",el);
+    $("#chClose",el).addEventListener("click",()=>this.close());
+    $("#sugs",el).addEventListener("click",e=>{const b=e.target.closest("button");if(b)this.ask(b.textContent)});
+    const q=$("#q",el);q.addEventListener("input",()=>{q.style.height="auto";q.style.height=Math.min(q.scrollHeight,140)+"px"});
+    q.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("#composer",el).requestSubmit()}});
+    $("#composer",el).addEventListener("submit",e=>{e.preventDefault();const v=q.value.trim();if(!v||this.busy)return;q.value="";q.style.height="auto";this.ask(v)});
+    document.addEventListener("keydown",e=>{if(e.key==="Escape"&&el.classList.contains("open")&&!Sheet.el.classList.contains("open"))this.close()});
+    $$("[data-ask]").forEach(b=>b.addEventListener("click",()=>this.toggle()));
+    this.connect();
+  },
+  async connect(){
+    try{if(window.claude&&typeof claude.use==="function")this.sample=await claude.use("sample")}catch(e){this.sample=null}
+    $("#chMode").textContent=this.sample?"Claude answers from the data on this page. Synthetic data.":"Claude is not connected in this view. Suggested questions show example answers.";
+  },
+  open(){this.el.classList.add("open");this.el.setAttribute("aria-hidden","false");$$("[data-ask]").forEach(b=>b.setAttribute("aria-expanded","true"));setTimeout(()=>$("#q").focus({preventScroll:true}),60)},
+  close(){this.el.classList.remove("open");this.el.setAttribute("aria-hidden","true");$$("[data-ask]").forEach(b=>b.setAttribute("aria-expanded","false"));if(this.ctrl)this.ctrl.abort()},
+  toggle(){this.el.classList.contains("open")?this.close():this.open()},
+  bubble(cls,text){const d=document.createElement("div");d.className="m "+cls;if(text!=null)d.textContent=text;this.msgs.appendChild(d);this.msgs.scrollTop=this.msgs.scrollHeight;return d},
+  attach(el,spec){const w=document.createElement("div");w.innerHTML=tileHTML(spec,{by:"Built from the page data"});el.appendChild(w.firstElementChild);if(this.opts.onTile)this.opts.onTile(spec,el);this.msgs.scrollTop=this.msgs.scrollHeight},
+  async ask(text){
+    if(this.busy)return;this.busy=true;$("#send").disabled=true;this.open();
+    this.bubble("u",text);this.hist.push({role:"user",content:text});
+    const a=this.bubble("a");a.innerHTML=`<div class="skel" aria-label="Loading"><i></i><i></i><i></i></div>`;
+    const done=()=>{this.busy=false;$("#send").disabled=false;this.ctrl=null};
+    if(!this.sample){
+      await new Promise(r=>setTimeout(r,REDUCE?0:520));
+      const o=this.opts.offline(text);a.textContent=o.text;if(o.tile)this.attach(a,o.tile);
+      this.hist.push({role:"assistant",content:o.text});done();return;
+    }
+    this.ctrl=new AbortController();let tile=null,started=false;
+    const input=this.hist.map((m,i)=>i===0?{role:"user",content:this.opts.pre+this.opts.data()+"\n\nQUESTION: "+m.content}:m);
+    try{
+      const res=await this.sample(input,{cache:false,signal:this.ctrl.signal,
+        onText:({text})=>{if(!text||text==="Thinking...")return;started=true;a.textContent=text;this.msgs.scrollTop=this.msgs.scrollHeight},
+        tools:[{...TILE_TOOL,execute:inp=>{const s=cleanSpec(inp);if(!s)throw new Error("Tile spec not valid");tile=s;return"Tile shown to the user."}}]});
+      a.textContent=(res&&res.text)||(started?a.textContent:"")||"Done.";this.hist.push({role:"assistant",content:a.textContent});if(tile)this.attach(a,tile);
+    }catch(err){
+      this.hist.pop();a.classList.add("err");
+      const code=err&&err.code;
+      a.textContent=code==="rate_limited"?"Too many questions in a short time. Wait one minute, then try again.":code==="not_granted"?"Chat is not allowed for you in this view. Ask the page owner for access.":err&&err.name==="AbortError"?"Stopped.":"The answer failed. Your question was not lost.";
+      if(code!=="not_granted"&&!(err&&err.name==="AbortError")){const r=document.createElement("div");r.className="retry";const b=document.createElement("button");b.className="btn secondary sm";b.type="button";b.textContent="Try again";
+        b.addEventListener("click",()=>{a.remove();this.msgs.querySelectorAll(".m.u").forEach((u,i,arr)=>{if(i===arr.length-1)u.remove()});this.ask(text)});r.appendChild(b);a.appendChild(r)}
+    }finally{done()}
+  }
+};
+const CHAT_PRE=`You answer questions about Cash App, which replaces Legacy tool for payment matching. Use only the DATA below. Do not invent numbers.
+Write short, plain sentences: one idea per sentence, active voice, max 20 words each. Answer in 90 words or fewer, unless the user asks for more. Plain text only, no markdown. Lists use "- " lines.
+Terms: Phase = Running (quiet test), Showing (analysts check), Takeover (Cash App only). North Star = correct matches per 100 payments. Release gate = checks that move a sub-segment one phase forward or back. "partial" means less than 2 weeks of data, so the number is not final.
+If the user asks for a chart, tile or table, call make_tile once with numbers from DATA. Then write one sentence about it.
+DATA:
+`;
+
+/* ================= VP view ================= */
+Tip.init();Sheet.init();
+
+/* ---------- hero chart ---------- */
+const CW=600,CH=290,PADL=34,PADR=58,PADT=16,PADB=34,YMIN=30,YMAX=90,N=WEEKS.length;
+const x=i=>PADL+i*(CW-PADL-PADR)/(N-1),y=v=>PADT+(YMAX-v)*(CH-PADT-PADB)/(YMAX-YMIN);
+const smooth=pts=>pts.reduce((d,[px,py],i)=>{if(!i)return`M${px},${py}`;const[x0,y0]=pts[i-1],c=(px-x0)*.42;return d+` C${x0+c},${y0} ${px-c},${py} ${px},${py}`},"");
+(()=>{
+  let g="";[40,50,60,70,80].forEach(v=>{g+=`<line x1="${PADL}" x2="${CW-PADR}" y1="${y(v)}" y2="${y(v)}"/><text x="${PADL-10}" y="${y(v)+4}" text-anchor="end">${v}</text>`});
+  WEEKS.forEach((w,i)=>{if(i%3===0||i===N-1)g+=`<text x="${x(i)}" y="${CH-10}" text-anchor="middle">${w}</text>`});
+  $("#axis").innerHTML=g;
+  const gl=$("#goalLine");gl.setAttribute("x1",PADL);gl.setAttribute("x2",CW-PADR);gl.setAttribute("y1",y(GOAL));gl.setAttribute("y2",y(GOAL));
+  const glb=$("#goalLbl");glb.setAttribute("x",CW-PADR+8);glb.setAttribute("y",y(GOAL)+4);
+  const line=smooth(CA.ok.map((v,i)=>[x(i),y(v)]));$("#caLine").setAttribute("d",line);
+  $("#caArea").setAttribute("d",line+` L${x(N-1)},${y(YMIN)} L${x(0)},${y(YMIN)} Z`);
+  $("#hrLine").setAttribute("d",smooth(HR.ok.map((v,i)=>[x(i),y(v)])));
+  $("#caLine").style.setProperty("--len",$("#caLine").getTotalLength());
+  $("#tview").innerHTML=`<thead><tr><th>Week</th><th>Cash App</th><th>Legacy tool</th></tr></thead><tbody>${WEEKS.map((w,i)=>`<tr><td>${w}</td><td>${CA.ok[i]}</td><td>${HR.ok[i]}</td></tr>`).join("")}</tbody>`;
+})();
+const range=$("#week");let wk=N-1,sys="ca";
+const streak=i=>{let n=0;for(let k=i;k>=0&&CA.ok[k]>HR.ok[k];k--)n++;return n};
+function setWeek(i,fromInput){
+  wk=Math.max(0,Math.min(N-1,i));if(!fromInput)range.value=wk;
+  const cx=x(wk),cy=y(CA.ok[wk]),hy=y(HR.ok[wk]);
+  $("#caMk").style.transform=`translate(${cx}px,${cy}px)`;$("#hrMk").style.transform=`translate(${cx}px,${hy}px)`;$("#caVal").textContent=CA.ok[wk];
+  const hl=$("#hrLbl");hl.setAttribute("x",cx+12);hl.setAttribute("y",hy+18);hl.textContent=HR.ok[wk];
+  const cu=$("#cursor");cu.setAttribute("x1",cx);cu.setAttribute("x2",cx);cu.setAttribute("y1",PADT);cu.setAttribute("y2",CH-PADB);
+  $("#weekOut").textContent=(wk===N-1?"Last week · ":"Week of ")+WEEKS[wk];
+  $("#prev").disabled=wk===0;$("#next").disabled=wk===N-1;
+  const c=CA.ok[wk],h=HR.ok[wk],when=wk===N-1?"last week":"in the week of "+WEEKS_LONG[wk],s=streak(wk);
+  $("#headline").innerHTML=`Cash App matched <b>${c}</b> of 100 payments correctly ${when}. Legacy tool: <b>${h}</b>.`;
+  $("#subline").textContent=c>h?`${c-h} more than Legacy tool. Ahead for ${s===1?"the first week":s+" weeks in a row"}. ${GOAL-c} to the goal of ${GOAL}.`:`${h-c} fewer than Legacy tool. Most payment types are still in Running. Goal: ${GOAL}.`;
+  $("#hundredSub").textContent=wk===N-1?"Last week, US.":`Week of ${WEEKS_LONG[wk]}, US.`;
+  renderWaffle();
+}
+function showTip(){const t=$("#ctip"),r=$("#chart").getBoundingClientRect(),g=$(".glass").getBoundingClientRect();
+  t.innerHTML=`<div class="tt">Week of ${WEEKS[wk]}</div><div class="tr"><i class="k"></i><b>${CA.ok[wk]}</b>Cash App</div><div class="tr"><i class="k hr"></i><b>${HR.ok[wk]}</b>Legacy tool</div>`;
+  const px=r.left-g.left+x(wk)*r.width/CW;const w=t.offsetWidth;t.style.left=Math.min(g.width-w-8,Math.max(8,px<g.width/2?px+14:px-w-14))+"px";t.classList.add("on")}
+const hideTip=()=>$("#ctip").classList.remove("on");
+range.addEventListener("input",e=>{setWeek(+e.target.value,true);showTip()});range.addEventListener("blur",hideTip);
+$("#prev").addEventListener("click",()=>setWeek(wk-1));$("#next").addEventListener("click",()=>setWeek(wk+1));
+const svg=$("#chart");
+function pick(ev){const r=svg.getBoundingClientRect(),px=(ev.clientX-r.left)*CW/r.width;let b=0,bd=1e9;WEEKS.forEach((_,i)=>{const d=Math.abs(x(i)-px);if(d<bd){bd=d;b=i}});if(b!==wk)setWeek(b);showTip()}
+svg.addEventListener("pointerdown",e=>{pick(e);svg.setPointerCapture(e.pointerId)});
+svg.addEventListener("pointermove",e=>{if(e.buttons||e.pointerType==="mouse")pick(e)});
+svg.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse"){hideTip();setWeek(N-1)}});
+svg.addEventListener("pointerup",e=>{if(e.pointerType!=="mouse")setTimeout(hideTip,1600)});
+
+/* ---------- waffle ---------- */
+const waffle=$("#waffle");
+for(let i=0;i<100;i++){const d=document.createElement("i");d.className="dot";d.style.setProperty("--d",(REDUCE?0:i*3)+"ms");waffle.appendChild(d)}
+const dots=$$(".dot",waffle);
+const tally=(el,to)=>{const from=+el.textContent||0;if(REDUCE||from===to){el.textContent=to;return}const t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/400),e=1-Math.pow(1-p,3);el.textContent=Math.round(from+(to-from)*e);if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+function renderWaffle(){
+  const S=sys==="ca"?CA:HR,ok=S.ok[wk],bad=S.bad[wk],pass=100-ok-bad;
+  dots.forEach((d,i)=>{d.classList.toggle("ok",i<ok);d.classList.toggle("bad",i>=ok&&i<ok+bad)});
+  tally($("#tOk"),ok);tally($("#tBad"),bad);tally($("#tPass"),pass);
+  waffle.setAttribute("aria-label",`${ok} correct, ${bad} wrong, ${pass} to an analyst`);
+  const cp=Math.round(100*CA.ok[wk]/(CA.ok[wk]+CA.bad[wk])),hp=Math.round(100*HR.ok[wk]/(HR.ok[wk]+HR.bad[wk]));
+  $("#waffleSay").textContent=sys==="ca"
+    ?`When Cash App is not sure, it does not guess. It sends the payment to an analyst. Its suggestions are correct ${cp} times in 100. A wrong match costs more than no match.`
+    :`Legacy tool guesses more. It suggests a match for ${HR.ok[wk]+HR.bad[wk]} payments in 100. Only ${hp} in 100 of those are correct. Each wrong match is cleanup work later.`;
+}
+$$(".seg button").forEach(b=>b.addEventListener("click",()=>{sys=b.dataset.sys;$$(".seg button").forEach(o=>o.setAttribute("aria-pressed",o===b));renderWaffle()}));
+
+/* ---------- launch status ---------- */
+function lanes(){
+  $("#lanes").innerHTML=SEGS.map(g=>`<div class="lane"><div class="lane-name">${g.name}<span>${g.bank}</span></div><div class="cells stag">${g.subs.map(s=>{
+    const d=s.ns?s.ns[0]-s.ns[1]:0,flag=s.ready?"on":s.back?"warn":"";
+    const v=!s.ns?`<div class="v none">–</div>`:s.partial?`<div class="v pt">${s.ns[0]}<small class="pt">1 wk</small></div>`:`<div class="v">${s.ns[0]}<small class="${d>=0?"up":"dn"}">${d>=0?"+":"−"}${Math.abs(d)}</small></div>`;
+    const tip=`<div class="tt">${g.name} ${s.n} · ${esc(s.t)}</div>${s.ns?`<div class="tr"><b>${s.ns[0]}</b>Cash App</div><div class="tr"><b>${s.ns[1]}</b>Legacy tool</div>`:""}<div>${PH[s.ph]}${s.partial?" · partial: "+s.partial:""} · ${planState(s).txt}</div>`;
+    return `<button class="cell lift p${s.ph}" data-open="${s.id}" data-tip="${esc(tip)}" aria-label="${g.name} ${s.n}, ${esc(s.t)}. ${PH[s.ph]}.${s.ns?` North Star ${s.ns[0]}, Legacy tool ${s.ns[1]}.`:""}${s.partial?" Partial data.":""}${s.ready?" Needs your sign-off.":""}${s.back?" Moved back on 4 March.":""}">
+      <div class="id">${s.code}<i class="flag ${flag}"></i></div>${v}<div class="ph">${PH[s.ph]}</div></button>`}).join("")}</div></div>`).join("");
+  const c=[0,1,2,3].map(p=>ALL.filter(s=>s.ph===p).length);
+  $("#roadSum").textContent=`${c[3]} in Takeover, ${c[2]} in Showing, ${c[1]} in Running, ${c[0]} not started. The plan says ${ALL.filter(s=>planPh(s)===3).length} in Takeover by today.`;
+  Motion.observe($("#lanes"));
+}
+lanes();
+$("#days").textContent=DAYS_LEFT;
+$("#safeList").innerHTML=SAFE.map(([k,v])=>`<li>${I.ok}<span>${k}</span><b>${v}</b></li>`).join("");
+
+/* ---------- sign-off ---------- */
+Sheet.approveFn=s=>{
+  $("#shF").innerHTML=`<div class="ok-msg">${I.ok}Approved. Legacy tool stops for this payment type on Monday.</div><button class="btn secondary sm" data-close>Close</button>`;
+  setTimeout(()=>{s.ph=3;s.ready=0;s.since="You approved it on 15 March. Legacy tool stops for this payment type on Monday.";s.hist.push([3,"2027-03-15"]);s.gate={to:"watch",kpi:SEGS[0].subs[0].gate.kpi.map(r=>r.slice())};lanes();$$("#lanes .stag").forEach(e=>e.classList.add("in"));
+    const n=$("#need1");n.classList.add("done");n.querySelector(".badge").className="badge teal";n.querySelector(".badge").textContent="Signed off";
+    n.querySelector("h3").textContent="EDI 820 batch payments: Takeover approved";
+    n.querySelector("p").textContent="Legacy tool stops for this payment type on Monday. We tell you if a check fails.";
+    n.querySelector(".need-actions").innerHTML="";$("#needsCount").textContent="One decision and one update.";
+  },REDUCE?0:450);
+};
+
+/* ---------- chat ---------- */
+const lateRows=()=>ALL.filter(s=>planState(s).k==="late").map(s=>[`${s.seg.name} ${s.n} · ${s.t}`,PH[s.ph],`${planState(s).days} d`]);
+Chat.mount({intro:"Ask about results, decisions, the rollout, cash or safety. Ask for a chart to see it here.",
+  sugs:["What do I need to decide this week?","Are we on track for 1 July?","How does Cash App compare with Legacy tool?","Chart: North Star of each live sub-segment"],
+  pre:CHAT_PRE,data:()=>dataForClaude({view:"Finance VP"}),
+  offline(t){t=t.toLowerCase();
+    if(t.includes("decide"))return{text:"Two decisions:\n- Approve Takeover for US 2, EDI 820 batch payments. All 12 checks pass.\n- Legacy tool contract notice, by quarter end. US needs 6 more sub-segments in Takeover first.\nOne update: US 3 moved back on 4 March. The fix is in review."};
+    if(t.includes("track"))return{text:`Not fully. 1 of 21 sub-segments is in Takeover. The plan says 2 by today. Five US sub-segments are 7 to 35 days late. ${DAYS_LEFT} days are left to 1 July. EMEA started one week early.`,tile:{title:"Late against plan",kind:"table",columns:["Sub-segment","Phase","Late"],cells:lateRows()}};
+    if(t.includes("compare"))return{text:"Last week, Cash App matched 63 of 100 US payments correctly. Legacy tool matched 51. Cash App was wrong on 2 in 100. Legacy tool was wrong on 9 in 100. Cash App is ahead for 6 weeks in a row."};
+    if(t.includes("chart")||t.includes("north star"))return{text:"North Star of each live sub-segment, against Legacy tool. EMEA 1 and 2 have only 1 week of data.",tile:NS_TILE()};
+    return{text:"Claude is not connected in this view. Select a suggested question to see an example answer."}}});
+
+/* ---------- page events ---------- */
+document.addEventListener("click",e=>{const o=e.target.closest("[data-open]");if(o){Sheet.open(o.dataset.open,o,{canApprove:true});return}
+  const s=e.target.closest("[data-scroll]");if(s)$("#"+s.dataset.scroll).scrollIntoView({behavior:REDUCE?"auto":"smooth",block:"start"})});
+const sw=$("#srcSwitch");sw.addEventListener("click",()=>{const on=sw.getAttribute("aria-checked")!=="true";sw.setAttribute("aria-checked",on);document.body.classList.toggle("show-sources",on)});
+const hr=new Date().getHours();$("#greet").textContent=`${hr<12?"Good morning":hr<18?"Good afternoon":"Good evening"}.`;
+const mio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){setTimeout(()=>$("#saveBar").style.transform=`scaleX(${MONEY.saved/MONEY.goal})`,200);mio.disconnect()}}),{threshold:.3});mio.observe($(".money"));
+setWeek(N-1);Motion.observe();
+}
+</script>
+</body>
+</html>
